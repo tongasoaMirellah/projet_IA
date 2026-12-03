@@ -1,0 +1,12 @@
+.venv
+_pycache_/
+*._pyc
+
+mlruns/
+.env
+*.pem
+*.key
+id_ed25519*
+
+data/raw/*.csv
+data/processed/*.csv
