@@ -6,7 +6,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAFE_NAME: ${{ github.repository }}
+  IMAGE_NAME: ${{ github.repository }}
 
 jobs:
   ci-securite:
@@ -54,7 +54,7 @@ jobs:
         - name: Connexion a Github Container Registry ghcr
           uses: docker/login-action@v3
           with:
-            regitry: ${{ env.REGISTRY }}
+            registry: ${{ env.REGISTRY }}
             username: ${{ github.actor }}
             password: ${{ secrets.GITHUB_TOKEN }}
 
@@ -84,7 +84,7 @@ jobs:
             severity: 'CRITICAL,HIGH'
 
   deploiement:
-    name: Deploiement en password
+    name: Deploiement en prod
     needs: build-et-scan
     runs-on: ubuntu-24.04
     steps:
