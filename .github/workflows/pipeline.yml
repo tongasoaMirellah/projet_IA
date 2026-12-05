@@ -37,7 +37,7 @@ jobs:
              pip install pytest httpx
 
         - name: Lancement test automatique avec pytest
-          run: pytest      
+          run: python -m pytest -v
   
   build-et-scan:
       name: Build et scan image docker avec trivy
