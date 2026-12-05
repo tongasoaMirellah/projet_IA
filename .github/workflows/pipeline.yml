@@ -77,7 +77,7 @@ jobs:
         - name: Scan de vulnerabilites avec trivy
           uses: aquasecurity/trivy-action@master
           with:
-            image-ref: '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest'
+            image-ref: 'ghcr.io/tongasoamirellah/projet_ia:latest'
             format: 'table' 
             exit-code: '0'
             ignore-unfixed: true
