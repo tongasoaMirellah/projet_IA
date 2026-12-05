@@ -1,0 +1,92 @@
+name: Pipeline CI/CD etape 3 dans pipeline MLOPS
+
+on:
+  push:
+    branches: [ main ]
+
+env:
+  REGISTRY: ghcr.io
+  IMAFE_NAME: ${{ github.repository }}
+
+jobs:
+  ci-securite:
+      name: Secrets et  test API
+      runs-on: ubuntu-24.04
+      steps:
+        - name: Recuperation code
+          uses: actions/checkout@v4
+          with:
+            fetch-depth: 0
+
+        #verification que aucune mdp est dans le code
+        - name: Scan de secrets avec Gitleaks
+          uses: gitleaks/gitleaks-action@v2
+          env:
+            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+        - name: Installation python 
+          uses: actions/setup-python@v5
+          with:
+            python-version: '3.12' #3.11
+            cache: 'pip'
+
+        - name: Installation dependances
+          run: |
+             pip install --upgrade pip
+             pip install -r requirements.txt
+             pip install pytest httpx
+
+        - name: Lancement test automatique avec pytest
+          run: pytest      
+  
+  build-et-scan:
+      name: Build et scan image docker avec trivy
+      needs: ci-securite
+      runs-on: ubuntu-24.04
+      permissions:
+         contents: read
+         packages: write
+
+      steps:
+        - name: Recuperation code
+          uses: actions/checkout@v4
+
+        - name: Connexion a Github Container Registry ghcr
+          uses: docker/login-action@v3
+          with:
+            regitry: ${{ env.REGISTRY }}
+            username: ${{ github.actor }}
+            password: ${{ secrets.GITHUB_TOKEN }}
+
+        - name:  Generation tags
+          id: meta
+          uses: docker/metadata-action@v5
+          with:
+            images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+            tags: |
+              type=sha
+              type=raw,value=latest
+
+        - name: Build et push image docker
+          uses: docker/build-push-action@v5
+          with:
+            context: .
+            push: true
+            tags: ${{ steps.meta.outputs.tags }}
+
+        - name: Scan de vulnerabilites avec trivy
+          uses: aquasecurity/trivy-action@master
+          with:
+            image-ref: '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest'
+            format: 'table' 
+            exit-code: '0'
+            ignore-unfixed: true
+            severity: 'CRITICAL,HIGH'
+
+  deploiement:
+    name: Deploiement en password
+    needs: build-et-scan
+    runs-on: ubuntu-24.04
+    steps:
+      - name: declenchement du deploiements sur render
+        run: curl -f "${{ secrets.RENDER_DEPLOY_HOOK }}"          

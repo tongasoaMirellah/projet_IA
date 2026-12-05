@@ -9,3 +9,5 @@ uvicorn
 pydantic
 requests
 prometheus-client
+pytest
+httpx
