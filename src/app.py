@@ -1,3 +1,5 @@
+from collections import deque
+import os
 import time
 
 from fastapi import FastAPI
@@ -56,6 +58,7 @@ etat_direct = {
     "action": "Surveillance passive active",
     "heure": "--:--:--"
 }
+historique_predictions = deque(maxlen=3)
 
 #Validation des donnees entrantes
 class NetworkWindow(BaseModel):
@@ -146,6 +149,8 @@ def dashboard():
     """
 
 
+
+
 @app.post("/predict")
 def predict(data: NetworkWindow):
     # conversion json en dataframe pandas
@@ -163,6 +168,10 @@ def predict(data: NetworkWindow):
         elif (data.sw_gi01_discards + data.sw_gi02_discards + data.pf_total_discards) > 0:
             pred = 1
             proba = max(proba, 0.88)
+
+    historique_predictions.append(pred)
+    if not (pred == 2 and proba >= 0.90):
+        pred = Counter(historique_predictions).most_common(1)[0][0]
 
     status_str = LABELS[pred]
 
@@ -186,7 +195,17 @@ def predict(data: NetworkWindow):
         "heure": time.strftime("%H:%M:%S")
     })
 
+    #sauvegarde des donnees recus pour evidentialy
+    df_log = df.copy()
+    df_log["prediction"] = pred
+    df_log.to_csv(
+        "data/processed/production_log.csv",
+        mode="a",
+        header=not os.path.exists("data/processed/production_log.csv"),
+        index=False
+    )
 
+    
     #reponse renvoyer au moteur temps reel
     return {
         "status": status_str,

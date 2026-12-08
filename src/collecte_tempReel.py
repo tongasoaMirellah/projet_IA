@@ -111,6 +111,8 @@ while True:
 
     payload = {}
     curr_snmp = get_all_snmp()
+    if not curr_snmp:
+       continue
     payload = {}
     if curr_snmp and prev_snmp:
      for k, v in curr_snmp.items():
@@ -153,7 +155,7 @@ while True:
 
     try:
 
-        r = requests.post(API_URL, json=payload, timeout=2)
+        r = requests.post(API_URL, json=payload, timeout=10)
         if r.status_code != 200:
             print(f"[!] Erreur HTTP {r.status_code} : {r.text}")
             continue
