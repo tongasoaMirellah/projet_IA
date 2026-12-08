@@ -171,7 +171,7 @@ def predict(data: NetworkWindow):
 
     historique_predictions.append(pred)
     if not (pred == 2 and proba >= 0.90):
-        pred = PyCounterCounter(historique_predictions).most_common(1)[0][0]
+        pred = PyCounter(historique_predictions).most_common(1)[0][0]
 
     status_str = LABELS[pred]
 
