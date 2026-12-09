@@ -1,7 +1,7 @@
 import os
 import pandas as pd
-from evidently.report import Report
-from evidently.metric_preset import DataDriftPreset
+from evidently import Report
+from evidently.presets import DataDriftPreset
 
 REF_PATH = "data/processed/dataset_final_ml.csv"
 PROD_PATH = "data/processed/production_log.csv"

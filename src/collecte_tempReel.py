@@ -3,6 +3,7 @@ import threading
 import time
 import math
 import json
+import pandas as pd
 import requests 
 import os
 from dotenv import load_dotenv
@@ -154,6 +155,15 @@ while True:
 
 
     try:
+        os.makedirs("data/processed", exist_ok=True)
+        pd.DataFrame([payload]).to_csv(
+        "data/processed/production_log.csv",
+        mode="a",
+        header=not os.path.exists("data/processed/production_log.csv"),
+        index=False
+    )
+
+        print(f"[...] Fenêtre capturée ({n} pkts) -> Envoi vers API...", flush=True)
 
         r = requests.post(API_URL, json=payload, timeout=10)
         if r.status_code != 200:

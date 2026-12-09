@@ -196,6 +196,7 @@ def predict(data: NetworkWindow):
     })
 
     #sauvegarde des donnees recus pour evidentialy
+    os.makedirs("data/processed", exist_ok=True)
     df_log = df.copy()
     df_log["prediction"] = pred
     df_log.to_csv(
