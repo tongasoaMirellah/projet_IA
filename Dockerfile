@@ -2,7 +2,7 @@ FROM python:3.14-slim@sha256:38252129834048ebaf378a26f982717f92dc6328708291e8638
 WORKDIR /app
 
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
-RUN pip install --no-cache-dir --upgrade pip
+RUN pip install --no-cache-dir --upgrade pip setuptools>=78.1.1
 COPY requirements.txt  .
 RUN pip install --no-cache-dir -r requirements.txt
 
