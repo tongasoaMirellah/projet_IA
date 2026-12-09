@@ -73,7 +73,7 @@ jobs:
             context: .
             push: true
             sbom: false
-            
+            provenance: false
             tags: ${{ steps.meta.outputs.tags }}
 
         - name: Scan de vulnerabilites avec trivy
