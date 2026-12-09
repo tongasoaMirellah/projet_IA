@@ -11,3 +11,5 @@ requests
 prometheus-client
 pytest
 httpx
+certifi>=2026.10.18
+msgpack>=1.2.3
