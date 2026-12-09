@@ -17,7 +17,7 @@ services:
        ports:
          - "3005:3000"
        environment:
-         - GF_SECURITY_ADMIN_USER=admin
-         - GF_SECURITY_ADMIN_PASSWORD=admin
+         - GF_SECURITY_ADMIN_USER=${GRAFANA_USER}
+         - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
        depends_on:
           - prometheus
