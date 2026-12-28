@@ -636,9 +636,9 @@ def dashboard():
 
     <aside class="sidebar">
 
-        <div class="brand">NET<span>INTEL</span></div>
+        <div class="brand">OPT<span>RESEAU</span></div>
 
-        <div class="brand-sub">NETWORK INTELLIGENCE CENTER</div>
+        <div class="brand-sub">AUTOMATISATION TRAFIC RESEAU</div>
 
         <div class="menu-title">MENU PRINCIPAL</div>
 
@@ -676,11 +676,6 @@ def dashboard():
             <span class="nav-text">Actions automatiques</span>
         </div>
 
-        <div class="sidebar-bottom">
-            Network Intelligence<br>
-            GNS3 Monitoring<br>
-            <span style="color:#54b7ef">●</span> API disponible
-        </div>
 
     </aside>
 
@@ -1004,11 +999,7 @@ def dashboard():
 
         </div>
 
-        <footer class="footer">
-            Network Intelligence & Automation |
-            <a href="/docs">API Swagger</a> |
-            <a href="/metrics">Prometheus</a>
-        </footer>
+      
 
     </main>
 
